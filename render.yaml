@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: frame-portrait-api
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: node --version
+    startCommand: node --experimental-strip-types server/portrait.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.x
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PORTRAIT_ORIGINS
+        value: https://ruohanliu3.github.io
+      - key: PORTRAIT_DAILY_CALLS
+        value: 24
