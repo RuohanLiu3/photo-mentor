@@ -1,0 +1,167 @@
+.portrait-example {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.portrait-example > summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.portrait-example > summary::-webkit-details-marker {
+  display: none;
+}
+.portrait-example > summary > img {
+  width: 52px;
+  height: 60px;
+  border-radius: 7px;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+.portrait-example > summary span {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+}
+.portrait-example > summary strong {
+  font-size: 1rem;
+}
+.portrait-example > summary small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.portrait-example > summary svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.portrait-example[open] > summary svg {
+  transform: rotate(180deg);
+}
+.portrait-example-body {
+  padding: 0 18px 20px;
+  display: grid;
+  gap: 16px;
+}
+.portrait-example-body p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.portrait-example-body > p:first-child {
+  color: var(--muted);
+}
+.portrait-example-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.9fr);
+  gap: 12px;
+  max-width: 800px;
+}
+.portrait-example-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+.portrait-example-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.portrait-example-gallery > figure > img {
+  aspect-ratio: 0.56;
+}
+.portrait-example-gallery figcaption {
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding-top: 4px;
+}
+.portrait-example-guides {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.portrait-example-guides img {
+  object-fit: contain;
+}
+.portrait-example-instruction {
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+}
+.portrait-example-body > section {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.portrait-example-controls,
+.portrait-example-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.portrait-example-controls h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.portrait-example-devices {
+  display: flex;
+  gap: 4px;
+}
+.portrait-example-devices button,
+.portrait-example-feedback select {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.portrait-example-devices button[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.portrait-example-parameters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 12px 0;
+  gap: 12px;
+  margin: 0;
+}
+.portrait-example-parameters dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.portrait-example-parameters dd {
+  margin: 3px 0 0;
+}
+.portrait-example-feedback {
+  padding: 8px 0;
+}
+.portrait-example-feedback label {
+  font-weight: 600;
+}
+@media (max-width: 620px) {
+  .portrait-example-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .portrait-example-guides {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portrait-example-guides img {
+    aspect-ratio: 1 / 1;
+    object-position: center top;
+  }
+  .portrait-example > summary,
+  .portrait-example-body {
+    padding-inline: 12px;
+  }
+}
