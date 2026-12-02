@@ -1,0 +1,11 @@
+{
+  "name": "frame-snow-valley-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  }
+}
