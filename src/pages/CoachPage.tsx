@@ -354,6 +354,9 @@ export default function CoachPage({
                 : "拍摄指导"}
           </h1>
           <p>选择示例，尝试调整，再比较变化。</p>
+          <a className="back-link" href="#/portrait">
+            用自己的照片获取 AI 人像指导
+          </a>
         </div>
         <span className="coach-source">
           <span />

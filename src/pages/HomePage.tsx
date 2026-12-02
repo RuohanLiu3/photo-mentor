@@ -48,11 +48,14 @@ export default function HomePage({
           <h1 id="home-title">拍好下一张。</h1>
           <p>从构图到用光，一次练习一个调整。</p>
           <div className="home-start-actions">
+            <a className="button primary" href="#/portrait">
+              AI 人像指导 <ArrowRight size={18} aria-hidden="true" />
+            </a>
             <button
-              className="button primary"
+              className="button secondary"
               onClick={canContinue ? onContinue : onStart}
             >
-              {canContinue ? "继续拍摄" : "开始拍摄"}{" "}
+              {canContinue ? "继续示例练习" : "体验示例练习"}{" "}
               <ArrowRight size={18} aria-hidden="true" />
             </button>
             {canContinue && (
@@ -61,9 +64,6 @@ export default function HomePage({
               </button>
             )}
           </div>
-          <span className="home-demo-note">
-            示例体验 · 手机取景与 AI 分析尚未开放
-          </span>
         </div>
         <figure className="home-example">
           <div className="home-example-image">

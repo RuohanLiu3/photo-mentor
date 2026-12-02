@@ -35,6 +35,8 @@ jobs:
         run: npm test
 
       - name: Build website
+        env:
+          VITE_PORTRAIT_API_ORIGIN: ${{ vars.PORTRAIT_API_ORIGIN }}
         run: npm run build
 
       - name: Upload website artifact

@@ -174,6 +174,7 @@ export function routeFromHash(hash: string): string {
     "/styles",
     "/simulator",
     "/photos",
+    "/portrait",
     "/lesson/motion",
     "/lesson/depth",
     "/lesson/composition",
@@ -192,7 +193,7 @@ export function activeNav(path: string): string {
     path === "/simulator"
   )
     return "/learn";
-  if (path === "/photos") return "/coach";
+  if (path === "/photos" || path === "/portrait") return "/coach";
   return path;
 }
 

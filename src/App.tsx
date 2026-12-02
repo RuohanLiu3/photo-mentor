@@ -17,6 +17,7 @@ import PersonalComparePage, {
 } from "./pages/PersonalComparePage";
 import GearPage from "./pages/GearPage";
 import SimulatorPage from "./pages/SimulatorPage";
+import PortraitPage from "./pages/PortraitPage";
 import CoachPage from "./pages/CoachPage";
 import { GEAR_KITS, createGearState, parseGearState } from "./gear";
 import { createSimulatorState, parseSimulatorState } from "./simulator";
@@ -268,6 +269,14 @@ export default function App() {
             recordCount={saved.comparisons.length}
           />
         )}
+        {page === "/portrait" && (
+          <PortraitPage
+            initialDevice={profile.device}
+            initialGear={[profile.cameraBody, profile.lens]
+              .filter(Boolean)
+              .join(" · ")}
+          />
+        )}
         {page === "/coach" && (
           <>
             {bridge && (
@@ -405,7 +414,7 @@ export default function App() {
           <Focus size={15} />
           取景 FRAME
         </span>
-        <small>教学示例 · 本机保存</small>
+        <small>摄影指导与练习 · RuohanLiu3 移植维护</small>
       </footer>
       {nav(true)}
       {about && (
@@ -413,10 +422,10 @@ export default function App() {
           <button aria-label="关闭说明" onClick={() => setAbout(false)}>
             <X size={18} />
           </button>
-          <strong>关于取景 · 体验版 0.4</strong>
+          <strong>关于取景 · 体验版</strong>
           <p>
-            指导与器材结果采用内置教学示例，模拟器使用通用教学配置。未调用摄像头或
-            AI，没有账号与云同步。你的记录只保存在当前浏览器。
+            人像导师可提交现场照由 AI
+            生成拍摄指导。示例练习和器材模拟使用内置教学内容。练习记录保存在当前浏览器。
           </p>
           <a href="#/journal" onClick={() => setAbout(false)}>
             管理本机记录 <ArrowRight size={15} />

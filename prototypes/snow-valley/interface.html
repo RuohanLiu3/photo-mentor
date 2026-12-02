@@ -1,0 +1,252 @@
+<section id="frame-snow-game" lang="zh-CN" aria-label="雪线摄影谷">
+  <div class="scene-wrap">
+    <canvas
+      class="valley-canvas"
+      tabindex="0"
+      aria-label="雪山场景，用方向键调整视角，加减键缩放"
+    ></canvas>
+    <div class="still" hidden>
+      <img class="still-image" alt="蓝色夜雪中，两间木屋亮着灯" />
+    </div>
+    <div class="glass-rim" aria-hidden="true"></div>
+    <div class="map-signs" aria-label="雪山地点">
+      <button type="button" class="pin dock-pin" data-place="dock">
+        <span>码头教室</span>
+      </button>
+      <button type="button" class="pin hut-pin" data-place="hut">
+        <span>半山指导站</span>
+      </button>
+      <button
+        type="button"
+        class="pin robot-pin"
+        data-place="robot"
+        aria-label="机器人向导"
+      >
+        <span data-glyph="robot"></span>
+      </button>
+    </div>
+    <div
+      class="object-signs"
+      role="group"
+      aria-label="屋内可互动物件"
+      hidden
+    ></div>
+    <header class="trail-head">
+      <div class="identity">
+        <span class="mark" data-glyph="mountain" aria-hidden="true"></span>
+        <h1>雪线摄影谷</h1>
+      </div>
+      <div class="top-actions">
+        <label class="mood-select instrument" data-caption="山谷光线"
+          ><span data-glyph="moon"></span>
+          <select aria-label="场景光线">
+            <option value="night">雪夜暖灯</option>
+            <option value="dusk">蓝调暮色</option>
+            <option value="dawn">冬日晨光</option>
+          </select>
+        </label>
+        <button
+          type="button"
+          class="instrument inside-back"
+          aria-label="回到山谷"
+          data-caption="回到山谷"
+          data-glyph="exit"
+          hidden
+        ></button>
+      </div>
+    </header>
+    <h2 class="place-title visually-hidden"></h2>
+    <div class="loading-line" role="status"></div>
+    <div class="object-hint" hidden aria-hidden="true"></div>
+
+    <div class="field-kit">
+      <button
+        type="button"
+        class="instrument directory-btn"
+        aria-controls="valley-book"
+        aria-expanded="false"
+        aria-label="打开随身手册"
+        data-caption="随身手册"
+        data-glyph="book"
+      ></button>
+    </div>
+    <div class="explore-tools">
+      <button
+        type="button"
+        class="instrument shoot-mode"
+        aria-label="取景挑战"
+        data-caption="取景挑战"
+        data-glyph="camera"
+      ></button>
+    </div>
+    <div class="room-views" role="group" aria-label="切换室内取景位置" hidden>
+      <div class="view-choices" id="valley-view-choices" hidden>
+        <button
+          class="instrument"
+          type="button"
+          data-view="wide"
+          aria-pressed="true"
+          aria-label="全景"
+          data-caption="全景"
+          data-glyph="wide"
+        ></button>
+        <button
+          class="instrument"
+          type="button"
+          data-view="desk"
+          aria-pressed="false"
+          aria-label="桌面"
+          data-caption="桌面"
+          data-glyph="desk"
+        ></button>
+        <button
+          class="instrument"
+          type="button"
+          data-view="window"
+          aria-pressed="false"
+          aria-label="窗边"
+          data-caption="窗边"
+          data-glyph="window"
+        ></button>
+      </div>
+      <button
+        class="instrument view-toggle"
+        type="button"
+        aria-label="切换室内视角"
+        data-caption="换个视角"
+        aria-expanded="false"
+        aria-controls="valley-view-choices"
+        data-glyph="compass"
+      ></button>
+    </div>
+    <div class="viewfinder" hidden aria-hidden="true">
+      <i></i><i></i><i></i><i></i><b></b>
+    </div>
+    <div class="photo-tools" hidden>
+      <p class="task">把码头暖窗放进金色对焦框</p>
+      <div class="camera-actions">
+        <button type="button" class="shutter" aria-label="按快门"></button>
+        <button
+          type="button"
+          class="instrument reframe"
+          aria-label="重新取景"
+          data-caption="重新取景"
+          data-glyph="rewind"
+        ></button>
+      </div>
+    </div>
+    <div class="paper-veil" aria-hidden="true"></div>
+    <div
+      class="book-sheet"
+      id="valley-book"
+      role="region"
+      aria-label="随身手册"
+      hidden
+    >
+      <div class="paper-head">
+        <strong class="book-title">随身手册</strong
+        ><button
+          type="button"
+          class="paper-close close-book"
+          aria-label="合上手册"
+          data-glyph="cross"
+        ></button>
+      </div>
+      <div class="directory"></div>
+      <div class="nav-tools">
+        <button
+          type="button"
+          class="paper-icon zoom-out"
+          aria-label="拉远"
+          data-glyph="minus"
+        ></button
+        ><button
+          type="button"
+          class="paper-icon zoom-in"
+          aria-label="推近"
+          data-glyph="plus"
+        ></button
+        ><button
+          class="paper-icon reset-view"
+          type="button"
+          aria-label="复位"
+          data-glyph="rewind"
+        ></button>
+      </div>
+    </div>
+    <section
+      class="robot-notes"
+      role="region"
+      hidden
+      aria-label="机器人向导的窗边人像示例"
+    >
+      <div class="paper-head">
+        <strong><span data-glyph="robot"></span>窗边人像</strong
+        ><button
+          type="button"
+          class="paper-close fold"
+          aria-label="合上机器人提示"
+          data-glyph="cross"
+        ></button>
+      </div>
+      <div class="illustrated-tip">
+        <img class="tip-picture" alt="" />
+        <p class="tip-copy" aria-live="polite"></p>
+      </div>
+      <div class="tip-switch">
+        <button type="button" data-tip="position">
+          <span data-glyph="side"></span>机位</button
+        ><button type="button" data-tip="pose">
+          <span data-glyph="pose"></span>动作</button
+        ><button type="button" data-tip="phone">
+          <span data-glyph="phone"></span>手机</button
+        ><button type="button" data-tip="camera">
+          <span data-glyph="camera"></span>相机
+        </button>
+      </div>
+    </section>
+    <section class="shot-result" hidden aria-label="刚刚拍下的明信片">
+      <button
+        type="button"
+        class="paper-close close-shot"
+        aria-label="收起明信片"
+        data-glyph="cross"
+      ></button>
+      <img class="last-shot" alt="刚拍下的雪山明信片" /><strong
+        class="shot-title"
+      ></strong>
+      <p class="shot-hint"></p>
+      <a class="save-shot" download="FRAME-雪线摄影谷.jpg"
+        ><span data-glyph="download"></span>保存明信片</a
+      >
+    </section>
+    <section class="local-detail" hidden aria-label="物件功能预览">
+      <div class="paper-head">
+        <strong></strong
+        ><button
+          type="button"
+          class="paper-close close-preview"
+          aria-label="合上预览"
+          data-glyph="cross"
+        ></button>
+      </div>
+      <img class="preview-picture" alt="" />
+      <p></p>
+    </section>
+  </div>
+  <dialog class="workbench">
+    <div class="deskbar">
+      <strong class="desk-name"></strong>
+      <div>
+        <a class="desk-link" target="_blank" rel="noopener">在原站打开</a
+        ><button class="close-desk" type="button">返回木屋</button>
+      </div>
+    </div>
+    <iframe
+      class="original-site"
+      title="原站摄影功能"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </dialog>
+  <span class="visually-hidden game-status" role="status"></span>
+</section>
