@@ -1,3 +1,4 @@
+import { t, subscribe } from "../../src/i18n/core.ts";
 import * as T from "three";
 import { drawSnowView } from "./snow-view.js";
 import { dressStudio, hangDrapes } from "./studio-props.js";
@@ -13,8 +14,20 @@ function paint(width, height, draw) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  draw(canvas.getContext("2d"), width, height);
+  const context = canvas.getContext("2d");
+  const redraw = () => {
+    context.reset();
+    context.save();
+    draw(context, width, height);
+    context.restore();
+  };
+  redraw();
   const map = new T.CanvasTexture(canvas);
+  const unsubscribe = subscribe(() => {
+    redraw();
+    map.needsUpdate = true;
+  });
+  map.addEventListener("dispose", unsubscribe);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 2;
   return map;
@@ -217,7 +230,7 @@ function journal() {
     c.fillRect(218, 0, 6, h);
     c.fillStyle = "#596e60";
     c.font = "600 23px serif";
-    c.fillText("摄影日志", 20, 39);
+    c.fillText(t("摄影日志"), 20, 39, 210);
     c.strokeStyle = "#baac8e";
     c.lineWidth = 1.5;
     for (let i = 0; i < 6; i++) {
@@ -940,7 +953,7 @@ export function workboardTexture(theme) {
       c.fillRect(554, 19, 2, 322);
       c.fillStyle = "#dad9c7";
       c.font = '600 28px "Songti SC",serif';
-      c.fillText("山径机位", 571, 61);
+      c.fillText(t("山径机位"), 571, 61, 160);
       c.font = "16px monospace";
       c.fillText("N 46° 01′", 571, 91);
       c.strokeStyle = "#aeb6ae";
@@ -961,7 +974,7 @@ export function workboardTexture(theme) {
     } else {
       c.fillStyle = "#e4e3c5";
       c.font = '600 32px "Songti SC",serif';
-      c.fillText("构图课", 28, 56);
+      c.fillText(t("构图课"), 28, 56, 110);
       c.font = "17px monospace";
       c.fillStyle = "#bec6b0";
       c.fillText("COMPOSITION", 154, 53);
@@ -999,7 +1012,7 @@ export function workboardTexture(theme) {
       c.stroke();
       c.fillStyle = "#cfdbc8";
       c.font = '22px "Songti SC",serif';
-      c.fillText("三分线与留白", 455, 126);
+      c.fillText(t("三分线与留白"), 455, 126, 275);
       for (let i = 0; i < 3; i++) {
         const ox = 486 + 85 * i,
           r = 25;
