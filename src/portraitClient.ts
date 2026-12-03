@@ -1,3 +1,4 @@
+import { getLanguage } from "./i18n/core";
 import { isPortraitPlan, type PortraitPlan } from "./portrait";
 
 const origin = import.meta.env.VITE_PORTRAIT_API_ORIGIN?.trim().replace(
@@ -52,7 +53,10 @@ export async function preparePortrait(file: File) {
 async function request(path: string, data: unknown, signal: AbortSignal) {
   const res = await fetch(portraitEndpoint + path, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "Accept-Language": getLanguage(),
+    },
     body: JSON.stringify(data),
     signal,
     credentials: "omit",
@@ -75,7 +79,11 @@ export async function requestPlan(
   equipment: string,
   signal: AbortSignal,
 ): Promise<{ plan: PortraitPlan; ticket: string }> {
-  const data = await request("/plan", { photo, device, equipment }, signal);
+  const data = await request(
+    "/plan",
+    { photo, device, equipment, language: getLanguage() },
+    signal,
+  );
   if (!isPortraitPlan(data?.plan) || typeof data.ticket !== "string")
     throw new Error("拍摄方案不完整，请重新生成。");
   return { plan: data.plan, ticket: data.ticket };
