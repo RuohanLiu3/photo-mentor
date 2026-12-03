@@ -1,3 +1,4 @@
+import { t } from "../i18n/core";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ImagePlus, RotateCcw, X } from "lucide-react";
 import {
@@ -97,7 +98,7 @@ function Picker({
           }}
         />
       </label>
-      {photo && <small>{photo.name}</small>}
+      {photo && <small data-i18n="off">{photo.name}</small>}
       {error && <p role="alert">{error}</p>}
     </div>
   );
@@ -122,7 +123,8 @@ export default function PersonalComparePage({
   const [preference, setPreference] = useState<
     CompareRecord["preference"] | ""
   >("");
-  const [goal, setGoal] = useState("观察前后变化");
+  const [customGoal, setGoal] = useState<string | null>(null);
+  const goal = customGoal ?? t("观察前后变化");
   const [reason, setReason] = useState("");
   const [recorded, setRecorded] = useState(false);
   const [saveRejected, setSaveRejected] = useState(false);
