@@ -74,6 +74,7 @@ export async function analyze({
   photo,
   device,
   equipment,
+  language = "zh",
   signal,
 }) {
   const result = await callOpenAI(
@@ -84,7 +85,18 @@ export async function analyze({
       store: false,
       max_output_tokens: 2600,
       reasoning: { effort: "low" },
-      instructions,
+      instructions:
+        language === "en"
+          ? instructions
+              .replace(
+                "只用简体中文短句。",
+                "Write every user-facing text field in concise English. Keep enum values unchanged.",
+              )
+              .replace(
+                "每个文本字段最多 120 个汉字。",
+                "Each text field must be at most 120 characters.",
+              )
+          : instructions,
       input: [
         {
           role: "user",
