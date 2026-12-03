@@ -1,3 +1,4 @@
+import { localeTag, t } from "../i18n/core";
 import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import {
   ArrowRight,
@@ -301,18 +302,23 @@ export default function ProfilePage({
                   <span>
                     <strong>{preferenceLabel(r.preference)}</strong>
                     <small>
-                      {r.goal} ·{" "}
+                      <span
+                        data-i18n={r.source === "personal" ? "off" : undefined}
+                      >
+                        {r.goal}
+                      </span>{" "}
+                      ·{" "}
                       {r.source === "demo" ? "内置示例" : "个人图片 · 手动比较"}
                     </small>
                   </span>
                   <span>
-                    {new Date(r.createdAt).toLocaleDateString("zh-CN")}
+                    {new Date(r.createdAt).toLocaleDateString(localeTag())}
                   </span>
                 </summary>
                 <div className="frame-record-detail">
-                  <p>{r.reason || "这次没有填写原因。"}</p>
+                  <p data-i18n="off">{r.reason || t("这次没有填写原因。")}</p>
                   <small>
-                    保存于 {new Date(r.createdAt).toLocaleString("zh-CN")}
+                    保存于 {new Date(r.createdAt).toLocaleString(localeTag())}
                     。这是你的偏好，不能据此判断已掌握。
                   </small>
                   {r.source === "demo" && r.scenarioId && (

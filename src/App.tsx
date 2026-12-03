@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { LanguageSwitch, useLanguage } from "./i18n/LanguageSwitch";
 import {
   BookOpen,
   Camera,
@@ -58,6 +59,7 @@ import "./framework.css";
 import "./home.css";
 
 export default function App() {
+  useLanguage();
   const [page, setPage] = useState(() => routeFromHash(window.location.hash));
   const [saved, setSaved, historyError] = useLocalState(
     STORAGE_KEY,
@@ -244,14 +246,17 @@ export default function App() {
           </strong>
         </a>
         {nav()}
-        <button
-          className="frame-version"
-          aria-label="关于取景体验版"
-          aria-expanded={about}
-          onClick={() => setAbout(!about)}
-        >
-          体验版
-        </button>
+        <div className="frame-header-actions">
+          <LanguageSwitch />
+          <button
+            className="frame-version"
+            aria-label="关于取景体验版"
+            aria-expanded={about}
+            onClick={() => setAbout(!about)}
+          >
+            体验版
+          </button>
+        </div>
       </header>
       <main id="main" ref={main} tabIndex={-1}>
         {storageError && (

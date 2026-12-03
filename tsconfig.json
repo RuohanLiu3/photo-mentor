@@ -5,6 +5,8 @@
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
+    "jsxImportSource": "@frame/i18n",
+    "paths": { "@frame/i18n/*": ["./src/i18n/*"] },
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,

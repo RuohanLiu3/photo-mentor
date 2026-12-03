@@ -1,3 +1,4 @@
+import { t, subscribe } from "../../src/i18n/core.ts";
 import * as T from "three";
 import { furnishCabin, workboardTexture } from "./interiors.js";
 import {
@@ -180,8 +181,20 @@ function texture(draw, width = 512, height = 256) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
-  draw(canvas.getContext("2d"), width, height);
+  const context = canvas.getContext("2d");
+  const redraw = () => {
+    context.reset();
+    context.save();
+    draw(context, width, height);
+    context.restore();
+  };
+  redraw();
   const tex = new T.CanvasTexture(canvas);
+  const unsubscribe = subscribe(() => {
+    redraw();
+    tex.needsUpdate = true;
+  });
+  tex.addEventListener("dispose", unsubscribe);
   tex.colorSpace = T.SRGBColorSpace;
   tex.anisotropy = 2;
   return tex;
@@ -198,7 +211,7 @@ function signTexture(label, theme) {
     ctx.fillStyle = "#f8e0a9";
     ctx.textAlign = "center";
     ctx.font = '600 57px "Songti SC","PingFang SC",serif';
-    ctx.fillText(label, w / 2, h * 0.61);
+    ctx.fillText(t(label), w / 2, h * 0.61, w - 32);
   });
 }
 function plaque(parent, x, y, z, width, height, tex, angle = 0, paper = false) {

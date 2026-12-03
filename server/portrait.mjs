@@ -1,3 +1,4 @@
+import { t } from "../src/i18n/core.ts";
 import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
@@ -83,6 +84,9 @@ export function createPortraitServer({
     active++;
   }
   const server = createServer(async (req, res) => {
+    const language = req.headers["accept-language"]?.startsWith("en")
+      ? "en"
+      : "zh";
     const origin = req.headers.origin;
     const path = req.url?.split("?")[0];
     const send = (status, data) => {
@@ -93,7 +97,11 @@ export function createPortraitServer({
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
           })
-          .end(JSON.stringify(data));
+          .end(
+            JSON.stringify(
+              data?.error ? { ...data, error: t(data.error, language) } : data,
+            ),
+          );
     };
     const aborted = new AbortController();
     res.on("close", () => {
@@ -137,7 +145,8 @@ export function createPortraitServer({
           !validPhoto(data?.photo) ||
           !["phone", "camera"].includes(data.device) ||
           typeof data.equipment !== "string" ||
-          data.equipment.length > 160
+          data.equipment.length > 160 ||
+          (data.language !== undefined && !["zh", "en"].includes(data.language))
         )
           throw fail(400, "照片或器材设置无效，请重新选择照片。");
         reserve(ip, 2);
@@ -148,6 +157,7 @@ export function createPortraitServer({
             photo: data.photo,
             device: data.device,
             equipment: data.equipment,
+            language: data.language ?? language,
             signal: AbortSignal.any([
               aborted.signal,
               AbortSignal.timeout(90_000),

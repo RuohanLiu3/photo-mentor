@@ -1,3 +1,4 @@
+import { t, subscribe } from "../../src/i18n/core.ts";
 import * as T from "three";
 
 const brass = "#ae8959";
@@ -525,14 +526,33 @@ export function gableSign(group, p, classroom, back, height) {
     c.fill();
   }
   c.restore();
-  c.fillStyle = "#e8dbb4";
-  c.font = '600 58px "Songti SC","STSong","Noto Serif CJK SC",serif';
-  c.textBaseline = "middle";
-  c.textAlign = "center";
-  c.fillText(classroom ? "码头摄影教室" : "半山实拍指导站", 399, 70.5);
+  const backdrop = document.createElement("canvas");
+  backdrop.width = canvas.width;
+  backdrop.height = canvas.height;
+  backdrop.getContext("2d").drawImage(canvas, 0, 0);
+  const drawLabel = () => {
+    c.clearRect(0, 0, canvas.width, canvas.height);
+    c.drawImage(backdrop, 0, 0);
+    c.fillStyle = "#e8dbb4";
+    c.font = '600 58px "Songti SC","STSong","Noto Serif CJK SC",serif';
+    c.textBaseline = "middle";
+    c.textAlign = "center";
+    c.fillText(
+      t(classroom ? "码头摄影教室" : "半山实拍指导站"),
+      399,
+      70.5,
+      520,
+    );
+  };
+  drawLabel();
   const map = new T.CanvasTexture(canvas);
   map.colorSpace = T.SRGBColorSpace;
   map.anisotropy = 4;
+  const unsubscribe = subscribe(() => {
+    drawLabel();
+    map.needsUpdate = true;
+  });
+  map.addEventListener("dispose", unsubscribe);
   const material = new T.MeshLambertMaterial({
     map,
     emissiveMap: map,
