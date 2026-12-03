@@ -52,10 +52,14 @@ async function fixture(t, overrides = {}) {
     await closed;
   });
   const base = "http://127.0.0.1:" + server.address().port + "/api/portrait/";
-  return (path, data?, origin = urlOrigin) =>
+  return (path, data?, origin = urlOrigin, language = "zh") =>
     fetch(base + path, {
       method: data === undefined ? "GET" : "POST",
-      headers: { "Content-Type": "application/json", Origin: origin },
+      headers: {
+        "Content-Type": "application/json",
+        Origin: origin,
+        "Accept-Language": language,
+      },
       body: data === undefined ? undefined : JSON.stringify(data),
     });
 }
@@ -187,5 +191,75 @@ test("OpenAI adapters send image input and strict schema, then multipart edit wi
       plan: p,
     }),
     scene,
+  );
+});
+
+test("portrait requests honor English and reject unsupported locales before calling the provider", async (t) => {
+  let calls = 0;
+  const req = await fixture(t, {
+    planProvider: async (data) => {
+      calls++;
+      assert.equal(data.language, "en");
+      assert.equal(data.equipment, input.equipment);
+      return plan;
+    },
+  });
+  assert.equal((await req("plan", { ...input, language: "en" })).status, 200);
+  const invalid = await req(
+    "plan",
+    { ...input, language: "fr" },
+    urlOrigin,
+    "en",
+  );
+  assert.equal(invalid.status, 400);
+  assert.equal(
+    (await invalid.json()).error,
+    "Invalid photo or gear settings. Select the photo again.",
+  );
+  assert.equal(calls, 1);
+  const offline = await fixture(t, { env: { PORTRAIT_ORIGINS: urlOrigin } });
+  const response = await offline("plan", input, urlOrigin, "en");
+  assert.equal(response.status, 503);
+  assert.match((await response.json()).error, /^The site is connecting/);
+});
+
+test("English model instructions change prose language without changing schema enums", async (t) => {
+  t.mock.method(globalThis, "fetch", async (_url, opts) => {
+    const body = JSON.parse(opts.body);
+    assert.match(
+      body.instructions,
+      /every user-facing text field in concise English/,
+    );
+    assert.ok(!body.instructions.includes("只用简体中文短句"));
+    assert.deepEqual(body.text.format.schema.properties.move.enum, [
+      "left",
+      "right",
+      "forward",
+      "back",
+      "stay",
+    ]);
+    return Response.json({
+      output: [
+        {
+          content: [
+            {
+              type: "output_text",
+              text: JSON.stringify({ ...plan, usable: true }),
+            },
+          ],
+        },
+      ],
+    });
+  });
+  assert.deepEqual(
+    await analyze({
+      key: "fixture",
+      visionModel: "fixture",
+      photo: scene,
+      device: "phone",
+      equipment: "",
+      language: "en",
+    }),
+    plan,
   );
 });
