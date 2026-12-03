@@ -7,6 +7,14 @@
 
 **在线体验：[取景 FRAME](https://ruohanliu3.github.io/photo-mentor/)**。手机或电脑浏览器均可直接打开，无需启动本地服务器。
 
+## 中英一键切换 / Language switch
+
+点击页面右上角 **English / 中文** 即可切换。雪谷、木屋弹窗、黑板练习、课程、模拟器、器材、个人记录和人像导师共用语言设置；刷新后仍会记住选择。切换不会重置参数、已选照片或练习进度。你输入的器材名称、备注和照片文件名保持原样。
+
+Use **English / 中文** in the header to switch the whole interface. Your choice is remembered across reloads and synchronized with cabin workbenches. Switching preserves settings, selected photos, and practice progress. Personal text and filenames stay as entered.
+
+AI 请求会携带当前语言，后端配置完成后会按该语言生成新方案；这不会自动开通线上 AI，也不会重新翻译已经生成的个人内容。维护译文请编辑 `src/i18n/messages.ts`；React 在渲染时翻译界面文字，雪谷的原生界面及画布招牌单独同步。
+
 ## 可以体验什么
 
 | 模块 | 已实现 |
