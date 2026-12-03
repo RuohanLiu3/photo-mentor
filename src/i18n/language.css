@@ -1,0 +1,60 @@
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 74px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #b9b8aa;
+  border-radius: 10px;
+  background: #f6f4ec;
+  color: #263c37;
+  font:
+    600 14px/1.2 system-ui,
+    sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.language-switch:hover {
+  background: #e5eadd;
+}
+.language-switch:focus-visible {
+  outline: 3px solid #ca9243;
+  outline-offset: 3px;
+}
+.frame-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+html[lang="en-US"] .frame-brand strong {
+  font-size: 17px;
+}
+html[lang="en-US"] button {
+  overflow-wrap: normal;
+}
+#frame-snow-game .language-switch {
+  background: #172c3d;
+  color: #f5e5bf;
+  border-color: #8b896c;
+}
+#frame-snow-game .chalk-heading .language-switch {
+  width: auto;
+  padding: 8px 12px;
+}
+@media (max-width: 680px) {
+  .frame-header-actions {
+    gap: 4px;
+  }
+  html[lang="en-US"] .frame-header .frame-version {
+    display: none;
+  }
+  html[lang="en-US"] .frame-brand strong {
+    font-size: 15px;
+  }
+  html[lang="en-US"] .frame-brand strong span {
+    font-size: 13px;
+  }
+}
